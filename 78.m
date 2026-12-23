@@ -4,7 +4,7 @@ load "models_and_maps.m";
 load "pullbacks.m";
 
 X,_,c,_,_:=eqs_quos(78,[[39]]);
-C:=c[1,1];
+C:=IntegralModel(SimplifiedModel(c[1,1])); // Chabauty0 needs a model of the form y^2=f(x) with integral coefficients
 J:=Jacobian(C);
 assert RankBound(J) eq 0;
 pts:=Chabauty0(J);
@@ -32,7 +32,7 @@ d:=-7;
 K<w>:=QuadraticField(d);
 X0:=ChangeRing(SmallModularCurve(39),K);
 P:=X0![1/4*(w+3),1/8*(3*w+1)];
-jinv:=jInvariant(P,35);
+jinv:=jInvariant(P,39);
 E:=EllipticCurveFromjInvariant(jinv);
 assert #TorsionSubgroup(E) eq 1;
 

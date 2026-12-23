@@ -12,7 +12,7 @@ pts:=PointSearch(C,1000);
 assert #pts eq 7;
 
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+//%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 //We now compute the rational points on X_0(86)/w43
 //We first need a nice model for Chabauty
  P3<W,X,Y,Z> := ProjectiveSpace(Rationals(),3);
@@ -29,7 +29,7 @@ data := coleman_data(Q,p,N);
 
 
 Qpoints := Q_points(data,1000);
-//Assuming that the Q-rational points found generate a finite index subgroup of the Jacobian of X_0(74)/w37,
+//Assuming that the Q-rational points found generate a finite index subgroup of the Jacobian of X_0(86)/w43,
 // the following code proves that these are all Q-points.
 // This assumption is checked at the end of this file.
 
@@ -120,7 +120,7 @@ assert IsIsomorphic(A5,AbelianGroup([10,110]));
 
 
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+//%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 //We determine the multilpicites of the CM points now
 X:=X0;
@@ -147,17 +147,17 @@ CMpts:=pullback_j(X,K,j,jinv);
 assert #CMpts eq 2;
 
 
-//We now check the exceptional points on $X_0(43). These can be found in the Box's paper. 
+//We now check the exceptional points on X_0(43). These can be found in Box's paper. There are 4 of them up to conjugation, and they
+//form 2 orbits under w_43, so it is enough to check one j-invariant over each of the two fields: a 43-isogeny preserves the existence of a 2-isogeny.
 
 K<w>:=QuadraticField(-71);
 jinv:=(-49*w-977)/4;
-pts:=pullback_j(X,K,j,jinv);
 E:=EllipticCurveFromjInvariant(jinv);
 assert #TorsionSubgroup(E) eq 1;
 
 
 K<w>:=QuadraticField(-131);
-jinv:=(245508467396487686583118*w-245508467396487686583118)/245508467396487686583118;
+jinv:=(245508467396487686583118*w-5588464515419225929913951)/1641284836972685388135;
 E:=EllipticCurveFromjInvariant(jinv);
 assert #TorsionSubgroup(E) eq 1;
 

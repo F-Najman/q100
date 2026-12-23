@@ -1,5 +1,7 @@
 // the following Magma code proves that the only quadratic points on X_0(87) are CM points and we find their multiplicities
 
+load "models_and_maps.m";
+
 X,_,c,_,_:=eqs_quos(87,[[29]]);
 C:=c[1,1];
 J:=Jacobian(C);

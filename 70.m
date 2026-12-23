@@ -4,7 +4,7 @@ load "models_and_maps.m";
 load "pullbacks.m";
 
 X,_,c,_,_:=eqs_quos(70,[[35]]);
-C:=c[1,1];
+C:=IntegralModel(SimplifiedModel(c[1,1])); // Chabauty0 needs a model of the form y^2=f(x) with integral coefficients
 J:=Jacobian(C);
 assert RankBound(J) eq 0;
 pts:=Chabauty0(J);

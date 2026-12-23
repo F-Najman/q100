@@ -31,7 +31,7 @@ for tup in pullbacks do
     print "P coordinates:", P, "where T^2 =", T2, "and j-invariant =", jP, "and CM by", D;    
 end for;
 
-*/ 
+/*
 Output:  P coordinates: (-2*T : 0 : 0 : 1 : 0 : -T : 0 : 0 : 1) where T^2 = -1 and
 j-invariant = 287496
 and CM by -16
@@ -98,7 +98,7 @@ d1_mod5 := psi5(Place(X5 ! pseq1) - Place(X5 ! pseq2));
 // If d1 were a torsion point then it would have the same order mod 3 and mod 5.
 assert Order(d1_mod3) ne Order(d1_mod5); // So d1 has infinite order
 
-// This shows that we have found all the rational points on X_0(84)/w42
+// This shows that we have found all the rational points on X_0(82)/w41
 
 
 

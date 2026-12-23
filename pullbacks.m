@@ -74,7 +74,7 @@ pullback_points := function(X, pairs, N, bound);
             S := Pullback(rho,R); // The pullback scheme (including base scheme)
             D := Difference(S, BS); // The pullback scheme (not including base scheme)
             pb, K1 := PointsOverSplittingField(D);
-            if Degree(K1) ge 2 then K := NumberField(AbsolutePolynomial(K1)); else K:=Rationals(); end if;
+            if Degree(K1) ge 2 then K := NumberField(DefiningPolynomial(AbsoluteField(K1))); else K:=Rationals(); end if;
             if Degree(K) eq 2 then // we look for a nicer defining polynomial for K
                 d := Discriminant(Integers(K));
                 if (d mod 4) eq 0 then
@@ -92,7 +92,7 @@ pullback_points := function(X, pairs, N, bound);
                 radS := Scheme(AmbientSpace(S), Radical(Ideal(S)));
                 D := Difference(radS, radBS);
                 pb, K1 := PointsOverSplittingField(D);
-                 if Degree(K1) ge 2 then K := NumberField(AbsolutePolynomial(K1)); else K:=Rationals(); end if;
+                 if Degree(K1) ge 2 then K := NumberField(DefiningPolynomial(AbsoluteField(K1))); else K:=Rationals(); end if;
                 if Degree(K) eq 2 then // we look for a nicer defining polynomial for K
                     d := Discriminant(Integers(K));
                     if (d mod 4) eq 0 then

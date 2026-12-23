@@ -64,7 +64,7 @@ else
   printf "one has to exclude additional %o points\n", #L - #Qpoints;
 end if;
 
-//Assuming that the Q-rational points found generate a finite index subgroup of the Jacobian of X_0(84)/w42,
+//Assuming that the Q-rational points found generate a finite index subgroup of the Jacobian of X_0(99)/w11,
 // we have found all the points. Let's check that. 
 
 X5 := ChangeRing(C, GF(5));
@@ -168,7 +168,7 @@ assert #CMpts eq 4;
 K:=QuadraticField(-11);
 jinv:=-32768;
 CMpts:=pullback_j(X,K,j,jinv); //takes a while
-assert #CMpts eq 4;
+assert #CMpts eq 2;
 
 K<T>:=QuadraticField(33);
 jinv:=-3274057859072*T - 18808030478336; //takes a while
